@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diamond &amp; Janice — Wedding Invitation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tone.js for gentle synthesized background piano music (no external URLs) -->
+  <!-- Google Fonts: Pinyon Script (matches reference HJ monogram), Great Vibes, Cormorant Garamond, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              800: '#6b121b',
+              900: '#4f0c14',
+              950: '#35060c',
+            },
+            gold: {
+              200: '#f5dfa6',
+              300: '#ebd082',
+              400: '#dcb455',
+              500: '#c79a34',
+              600: '#a37820',
+            },
+          },
+          fontFamily: {
+            script: ['"Pinyon Script"', 'cursive'],
+            calligraphy: ['"Great Vibes"', '"Pinyon Script"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #2b060a;
+      color: #f8ece6;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar while keeping scroll */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Silk Envelope Texture */
+    .silk-bg {
+      background:
+        radial-gradient(ellipse at 25% 20%, rgba(255, 245, 238, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 75%, rgba(163, 108, 92, 0.35) 0%, transparent 60%),
+        linear-gradient(135deg, #e7c5b6 0%, #d8ae9d 32%, #eed5c8 55%, #cb9d8c 85%, #e2bfb0 100%);
+    }
+
+    /* Royal Crimson Velvet Envelope Texture */
+    .velvet-crimson-bg {
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(235, 208, 130, 0.22) 0%, transparent 55%),
+        radial-gradient(ellipse at 75% 80%, rgba(25, 2, 6, 0.65) 0%, transparent 60%),
+        linear-gradient(145deg, #75131e 0%, #560b14 45%, #37050b 100%);
+    }
+
+    /* Ivory & Gold Brocade Envelope Texture */
+    .ivory-gold-bg {
+      background:
+        radial-gradient(ellipse at 25% 20%, rgba(255, 252, 242, 0.85) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 75%, rgba(199, 154, 52, 0.25) 0%, transparent 60%),
+        linear-gradient(135deg, #f7efe2 0%, #eadbc3 45%, #f4ead8 75%, #dec9a4 100%);
+    }
+
+    /* Myanmar Crimson & Gold Main Background */
+    .myanmar-crimson-bg {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(220, 180, 85, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(220, 180, 85, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(220, 180, 85, 0.10) 0%, transparent 45%),
+        linear-gradient(180deg, #5c0d16 0%, #460911 48%, #2e050a 100%);
+    }
+
+    /* Subtle Linen Texture for RSVP Card */
+    .linen-card {
+      background-color: #f1e3d0;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(163, 120, 32, 0.045) 0px, rgba(163, 120, 32, 0.045) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(163, 120, 32, 0.045) 0px, rgba(163, 120, 32, 0.045) 1px, transparent 1px, transparent 4px);
+    }
+
+    /* Wax Seal 3D effect */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #8f1d28 0%, #610f18 55%, #3d070e 100%);
+      box-shadow:
+        0 10px 24px rgba(45, 5, 10, 0.55),
+        inset 0 2px 6px rgba(255, 200, 190, 0.25),
+        inset 0 -4px 8px rgba(20, 2, 5, 0.65);
+    }
+
+    /* Small Diamond Ring Accent for DJ Wax Seal */
+    .diamond-ring {
+      position: relative;
+      box-shadow:
+        0 0 0 2px #d4af52,
+        0 0 0 5px rgba(255, 255, 255, 0.25),
+        0 14px 32px rgba(45, 5, 10, 0.55);
+    }
+    .diamond-stud {
+      position: absolute;
+      width: 6.5px;
+      height: 6.5px;
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 40%, #93c5fd 60%, #ffffff 100%);
+      border: 0.5px solid rgba(255, 255, 255, 0.9);
+      transform: translate(-50%, -50%) rotate(45deg);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 0 2px rgba(186, 230, 253, 0.9);
+      pointer-events: none;
+    }
+
+    /* Pearl Ring Border */
+    .pearl-border {
+      border: 4px solid #d4af52;
+      box-shadow:
+        0 0 0 2px rgba(255, 245, 220, 0.8),
+        0 0 0 6px rgba(163, 120, 32, 0.45),
+        inset 0 0 24px rgba(163, 120, 32, 0.08),
+        0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Gold shimmer text */
+    .gold-shimmer {
+      background: linear-gradient(120deg, #ebd082 0%, #fff4d1 35%, #c79a34 65%, #f5dfa6 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    /* Subtle kanote corner frame */
+    .invite-frame {
+      background: radial-gradient(circle at 50% 0%, rgba(235, 208, 130, 0.12) 0%, transparent 65%);
+      border: 1px solid rgba(235, 208, 130, 0.32);
+      box-shadow:
+        inset 0 0 0 6px rgba(46, 5, 10, 0.35),
+        inset 0 0 0 7px rgba(235, 208, 130, 0.22),
+        0 20px 55px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Envelope Opening Transitions (slower, more ceremonial) */
+    #envelope-overlay {
+      transition: opacity 1.5s ease 0.55s, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s, visibility 1.5s ease 0.55s;
+    }
+    #envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #envelope-flap {
+      transform-origin: top center;
+      transition: transform 1.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #envelope-overlay.opening #envelope-flap {
+      transform: rotateX(172deg);
+    }
+    #seal-btn {
+      transition: transform 0.85s ease, opacity 0.8s ease;
+    }
+    #envelope-overlay.opening #seal-btn {
+      transform: translate(-50%, -50%) scale(0.84);
+      opacity: 0;
+    }
+
+    /* Gentle lantern sway */
+    @keyframes sway {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.6deg); }
+    }
+    .lantern-sway {
+      transform-origin: top center;
+      animation: sway 5.5s ease-in-out infinite;
+    }
+    .lantern-sway-delay {
+      transform-origin: top center;
+      animation: sway 6.5s ease-in-out 1.2s infinite;
+    }
+
+    /* Floating gold dust */
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-90px) scale(0.6); opacity: 0; }
+    }
+    .gold-dust {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #f5dfa6 0%, #c79a34 100%);
+      animation: floatUp linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    .soft-pulse {
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="no-scrollbar">
+  <!-- ==================== PAGE 1: SILK ENVELOPE OVERLAY ==================== -->
+  <div id="envelope-overlay" class="fixed inset-0 z-50 velvet-crimson-bg flex items-center justify-center overflow-hidden">
+    <!-- Diagonal bottom envelope folds (exact V-seam layout) -->
+    <div class="absolute inset-0 pointer-events-none">
+      <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+        <polygon points="0,100 50,48 100,100" fill="rgba(165, 110, 95, 0.22)" />
+        <polygon points="0,68 50,48 0,100" fill="rgba(130, 78, 65, 0.14)" />
+        <polygon points="100,68 50,48 100,100" fill="rgba(130, 78, 65, 0.16)" />
+        <line x1="0" y1="68" x2="50" y2="48" stroke="rgba(110, 58, 48, 0.45)" stroke-width="0.4" />
+        <line x1="100" y1="68" x2="50" y2="48" stroke="rgba(110, 58, 48, 0.45)" stroke-width="0.4" />
+      </svg>
+    </div>
+
+    <!-- Top scalloped envelope flap matching reference screenshot -->
+    <div id="envelope-flap" class="absolute top-0 left-0 w-full h-[54%] z-10 pointer-events-none">
+      <svg class="w-full h-full drop-shadow-[0_12px_20px_rgba(45,10,12,0.3)]" preserveAspectRatio="none" viewBox="0 0 400 260">
+        <defs>
+          <linearGradient id="flapGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8d1926" />
+            <stop offset="50%" stop-color="#660e18" />
+            <stop offset="100%" stop-color="#42060d" />
+          </linearGradient>
+        </defs>
+        <path id="flap-scallop-path"
+              d="M0,0 L400,0 L400,118 Q378,148 355,126 Q332,158 308,136 Q284,170 258,150 Q232,186 200,226 Q168,186 142,150 Q116,170 92,136 Q68,158 45,126 Q22,148 0,118 Z"
+              fill="url(#flapGrad)" stroke="#c79a34" stroke-width="1.8" />
+        <!-- Small diamond trim along the scalloped edge -->
+        <path d="M0,118 Q22,148 45,126 Q68,158 92,136 Q116,170 142,150 Q168,186 200,226 Q232,186 258,150 Q284,170 308,136 Q332,158 355,126 Q378,148 400,118"
+              fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="3.2" stroke-dasharray="1.5 9" stroke-linecap="square" />
+        <path d="M0,118 Q22,148 45,126 Q68,158 92,136 Q116,170 142,150 Q168,186 200,226 Q232,186 258,150 Q284,170 308,136 Q332,158 355,126 Q378,148 400,118"
+              fill="none" stroke="#f5dfa6" stroke-width="1.1" stroke-dasharray="2 8" />
+      </svg>
+    </div>
+
+    <!-- Centered Wax Seal Button with Custom Attached DJ Calligraphy -->
+    <button id="seal-btn" onclick="openEnvelope()" aria-label="Tap to open wedding invitation"
+            class="absolute top-[47%] left-[50%] -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center cursor-pointer group focus:outline-none">
+      <div id="dj-seal-ring" class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full wax-seal diamond-ring flex items-center justify-center border-[2px] border-gold-300 group-hover:scale-105 transition-transform duration-300">
+        <!-- Small diamond studs injected via JS around the ring -->
+        <span aria-hidden="true"
+              class="inline-flex items-center select-none leading-none px-1 text-[#fff6dc] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+              style="font-family: 'Great Vibes', 'Pinyon Script', cursive;">
+          <span class="text-[36px] sm:text-[44px]">D</span><span class="text-[34px] sm:text-[42px] -ml-5 translate-y-3">J</span>
+        </span>
+      </div>
+      <span class="mt-5 font-sans text-[10px] sm:text-[11px] tracking-[0.3em] uppercase text-gold-200 font-medium soft-pulse">
+        — Tap to Open —
+      </span>
+    </button>
+
+    <!-- Envelope Style Switcher -->
+    <div id="envelope-switcher" onclick="event.stopPropagation()"
+         class="hidden absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3 py-2 rounded-full bg-white/75 backdrop-blur-md border border-gold-400/70 shadow-lg">
+      <span class="font-sans text-[9px] tracking-[0.2em] uppercase text-crimson-950/80 pl-1 pr-1">Envelope</span>
+      <button type="button" onclick="setEnvelopeStyle('silk')" data-env="silk"
+              class="env-choice px-2.5 py-1 rounded-full font-sans text-[10px] tracking-wider uppercase text-crimson-950 hover:bg-crimson-900/10 transition cursor-pointer">
+        Silk
+      </button>
+      <button type="button" onclick="setEnvelopeStyle('crimson')" data-env="crimson"
+              class="env-choice px-2.5 py-1 rounded-full font-sans text-[10px] tracking-wider uppercase bg-crimson-900 text-gold-200 transition cursor-pointer">
+        Crimson
+      </button>
+      <button type="button" onclick="setEnvelopeStyle('ivory')" data-env="ivory"
+              class="env-choice px-2.5 py-1 rounded-full font-sans text-[10px] tracking-wider uppercase text-crimson-950 hover:bg-crimson-900/10 transition cursor-pointer">
+        Ivory Gold
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Invitation Wrapper -->
+  <main class="relative w-full myanmar-crimson-bg overflow-x-hidden">
+    <!-- Floating Music Toggle Button (like the reference video) -->
+    <button id="sound-toggle" onclick="toggleMusic()" aria-label="Toggle background music"
+            class="fixed bottom-4 right-4 z-40 w-10 h-10 rounded-full bg-crimson-950/75 hover:bg-crimson-900 border border-gold-300/60 text-gold-200 flex items-center justify-center shadow-lg backdrop-blur-sm transition cursor-pointer">
+      <svg id="sound-icon-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" />
+      </svg>
+      <svg id="sound-icon-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+
+    <!-- ==================== PAGE 2: MAIN INVITATION ==================== -->
+    <section id="section-invite" class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 sm:px-6 py-24 text-center overflow-hidden">
+      <!-- Floating gold dust layer -->
+      <div id="dust-layer" class="absolute inset-0 pointer-events-none"></div>
+
+      <!-- Left Hanging Scalloped Lamp -->
+      <div class="absolute top-0 left-3 sm:left-14 lantern-sway pointer-events-none">
+        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-gold-300/20 blur-2xl pointer-events-none"></div>
+        <svg width="78" height="165" viewBox="0 0 96 180" fill="none" class="sm:w-[86px] sm:h-[175px]">
+          <line x1="48" y1="0" x2="48" y2="28" stroke="#ebd082" stroke-width="1.5" />
+          <circle cx="48" cy="10" r="3.5" fill="#f5dfa6" />
+          <circle cx="48" cy="18" r="4" fill="#6b121b" stroke="#ebd082" stroke-width="1" />
+          <circle cx="48" cy="26" r="3" fill="#f5dfa6" />
+          <path d="M48,28 C34,34 14,52 14,76 C14,84 22,88 30,84 C36,92 42,92 48,86 C54,92 60,92 66,84 C74,88 82,84 82,76 C82,52 62,34 48,28 Z" fill="#6b121b" stroke="#ebd082" stroke-width="1.8" />
+          <path d="M48,28 C36,44 26,64 30,84" stroke="#f5dfa6" stroke-width="1" stroke-opacity="0.75" />
+          <path d="M48,28 L48,86" stroke="#f5dfa6" stroke-width="1" stroke-opacity="0.75" />
+          <path d="M48,28 C60,44 70,64 66,84" stroke="#f5dfa6" stroke-width="1" stroke-opacity="0.75" />
+          <path d="M14,76 Q22,94 30,84 Q39,98 48,86 Q57,98 66,84 Q74,94 82,76" fill="none" stroke="#f2dcd2" stroke-width="3" stroke-linecap="round" />
+          <line x1="22" y1="86" x2="22" y2="108" stroke="#ebd082" stroke-width="1" />
+          <circle cx="22" cy="100" r="2.5" fill="#f5dfa6" />
+          <circle cx="22" cy="108" r="2" fill="#f2dcd2" />
+          <line x1="74" y1="86" x2="74" y2="108" stroke="#ebd082" stroke-width="1" />
+          <circle cx="74" cy="100" r="2.5" fill="#f5dfa6" />
+          <circle cx="74" cy="108" r="2" fill="#f2dcd2" />
+          <line x1="48" y1="86" x2="48" y2="122" stroke="#ebd082" stroke-width="1.5" />
+          <circle cx="48" cy="96" r="3" fill="#f2dcd2" />
+          <circle cx="48" cy="105" r="2.5" fill="#ebd082" />
+          <circle cx="48" cy="113" r="3" fill="#f2dcd2" />
+          <path d="M42,122 L54,122 L59,162 L37,162 Z" fill="#7d141f" stroke="#ebd082" stroke-width="0.9" />
+        </svg>
+      </div>
+
+      <!-- Right Hanging Scalloped Lamp -->
+      <div class="absolute top-0 right-3 sm:right-14 lantern-sway-delay pointer-events-none">
+        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-gold-300/20 blur-2xl pointer-events-none"></div>
+        <svg width="78" height="165" viewBox="0 0 96 180" fill="none" class="sm:w-[86px] sm:h-[175px]">
+          <line x1="48" y1="0" x2="48" y2="28" stroke="#ebd082" stroke-width="1.5" />
+          <circle cx="48" cy="10" r="3.5" fill="#f5dfa6" />
+          <circle cx="48" cy="18" r="4" fill="#6b121b" stroke="#ebd082" stroke-width="1" />
+          <circle cx="48" cy="26" r="3" fill="#f5dfa6" />
+          <path d="M48,28 C34,34 14,52 14,76 C14,84 22,88 30,84 C36,92 42,92 48,86 C54,92 60,92 66,84 C74,88 82,84 82,76 C82,52 62,34 48,28 Z" fill="#6b121b" stroke="#ebd082" stroke-width="1.8" />
+          <path d="M48,28 C36,44 26,64 30,84" stroke="#f5dfa6" stroke-width="1" stroke-opacity="0.75" />
+          <path d="M48,28 L48,86" stroke="#f5dfa6" stroke-width="1" stroke-opacity="0.75" />
+          <path d="M48,28 C60,44 70,64 66,84" stroke="#f5dfa6" stroke-width="1" stroke-opacity="0.75" />
+          <path d="M14,76 Q22,94 30,84 Q39,98 48,86 Q57,98 66,84 Q74,94 82,76" fill="none" stroke="#f2dcd2" stroke-width="3" stroke-linecap="round" />
+          <line x1="22" y1="86" x2="22" y2="108" stroke="#ebd082" stroke-width="1" />
+          <circle cx="22" cy="100" r="2.5" fill="#f5dfa6" />
+          <circle cx="22" cy="108" r="2" fill="#f2dcd2" />
+          <line x1="74" y1="86" x2="74" y2="108" stroke="#ebd082" stroke-width="1" />
+          <circle cx="74" cy="100" r="2.5" fill="#f5dfa6" />
+          <circle cx="74" cy="108" r="2" fill="#f2dcd2" />
+          <line x1="48" y1="86" x2="48" y2="122" stroke="#ebd082" stroke-width="1.5" />
+          <circle cx="48" cy="96" r="3" fill="#f2dcd2" />
+          <circle cx="48" cy="105" r="2.5" fill="#ebd082" />
+          <circle cx="48" cy="113" r="3" fill="#f2dcd2" />
+          <path d="M42,122 L54,122 L59,162 L37,162 Z" fill="#7d141f" stroke="#ebd082" stroke-width="0.9" />
+        </svg>
+      </div>
+
+      <!-- Center Invitation Card Content -->
+      <div class="relative z-10 max-w-xl w-full mx-auto px-5 sm:px-10 py-12 sm:py-16 rounded-[2.25rem] invite-frame backdrop-blur-[2px] text-center">
+        <!-- Golden Lotus Emblem & Diamond Sparkle -->
+        <div class="flex flex-col items-center justify-center mb-4">
+          <svg class="w-16 h-10 text-gold-300 drop-shadow-[0_0_12px_rgba(235,208,130,0.45)]" viewBox="0 0 120 70" fill="none">
+            <path d="M60,8 C52,24 50,38 60,54 C70,38 68,24 60,8 Z" fill="rgba(235,208,130,0.28)" stroke="currentColor" stroke-width="1.5" />
+            <path d="M60,54 C44,44 34,30 34,16 C44,24 52,36 60,54 Z" fill="rgba(235,208,130,0.18)" stroke="currentColor" stroke-width="1.3" />
+            <path d="M60,54 C76,44 86,30 86,16 C76,24 68,36 60,54 Z" fill="rgba(235,208,130,0.18)" stroke="currentColor" stroke-width="1.3" />
+            <path d="M60,54 C36,52 18,44 10,30 C24,32 42,40 60,54 Z" fill="rgba(235,208,130,0.12)" stroke="currentColor" stroke-width="1.2" />
+            <path d="M60,54 C84,52 102,44 110,30 C96,32 78,40 60,54 Z" fill="rgba(235,208,130,0.12)" stroke="currentColor" stroke-width="1.2" />
+            <polygon points="60,26 67,35 60,46 53,35" fill="#fff4d1" stroke="#c79a34" stroke-width="1" />
+            <polyline points="53,35 60,33 67,35" stroke="#c79a34" stroke-width="0.8" fill="none" />
+          </svg>
+        </div>
+
+        <p class="text-gold-200/95 font-serif text-xs sm:text-base tracking-[0.22em] sm:tracking-[0.26em] uppercase mb-4 text-center">
+          Together with their families
+        </p>
+
+        <h1 class="font-script gold-shimmer text-6xl sm:text-8xl leading-[1.06] drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)] px-2 text-center">
+          Diamond
+        </h1>
+        <div class="my-1 font-script text-gold-300 text-4xl sm:text-6xl text-center">&amp;</div>
+        <h1 class="font-script gold-shimmer text-6xl sm:text-8xl leading-[1.06] drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)] px-2 text-center">
+          Janice
+        </h1>
+
+        <div class="my-6 flex items-center justify-center gap-3">
+          <span class="w-16 h-px bg-gradient-to-r from-transparent to-gold-300/80"></span>
+          <svg class="w-6 h-6 text-gold-200 drop-shadow-[0_0_8px_rgba(255,244,209,0.75)]" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 21,9 12,22 3,9" fill="rgba(255,244,209,0.22)" stroke="currentColor" stroke-width="1.3" />
+            <polyline points="3,9 12,9 21,9" stroke="currentColor" stroke-width="0.9" />
+            <polyline points="8,9 12,2 16,9" stroke="currentColor" stroke-width="0.8" />
+            <polyline points="8,9 12,22 16,9" stroke="currentColor" stroke-width="0.8" />
+          </svg>
+          <span class="w-16 h-px bg-gradient-to-l from-transparent to-gold-300/80"></span>
+        </div>
+
+        <p class="font-serif italic text-2xl sm:text-3xl text-silk-100/95 mb-3">
+          invite you to celebrate their marriage
+        </p>
+        <p class="font-serif text-xl sm:text-2xl tracking-wide text-gold-200 font-semibold">
+          Toronto Myanmar Monastery
+        </p>
+
+        <a href="#section-day" class="inline-flex mt-10 flex-col items-center gap-1 text-gold-300/85 hover:text-gold-200 transition">
+          <span class="font-sans text-[10px] tracking-[0.28em] uppercase">Scroll Down</span>
+          <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: THE DAY & COUNTDOWN ==================== -->
+    <section id="section-day" class="relative min-h-screen w-full flex flex-col items-center justify-center px-6 py-24 text-center overflow-hidden border-t border-gold-400/20">
+      <!-- Centered Interactive Scalloped Lamp -->
+      <button type="button" onclick="revealDateGlow()" aria-label="Tap the lamp to see the date"
+              class="relative mb-5 lantern-sway cursor-pointer focus:outline-none group">
+        <div id="lamp-glow" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full bg-gold-300/15 group-hover:bg-gold-300/30 blur-3xl transition-all duration-700 pointer-events-none"></div>
+        <svg width="116" height="195" viewBox="0 0 96 180" fill="none" class="relative mx-auto drop-shadow-[0_0_24px_rgba(235,208,130,0.35)]">
+          <line x1="48" y1="0" x2="48" y2="28" stroke="#ebd082" stroke-width="1.5" />
+          <circle cx="48" cy="10" r="3.5" fill="#f5dfa6" />
+          <circle cx="48" cy="18" r="4" fill="#6b121b" stroke="#ebd082" stroke-width="1" />
+          <circle cx="48" cy="26" r="3" fill="#f5dfa6" />
+          <path d="M48,28 C34,34 14,52 14,76 C14,84 22,88 30,84 C36,92 42,92 48,86 C54,92 60,92 66,84 C74,88 82,84 82,76 C82,52 62,34 48,28 Z" fill="#6b121b" stroke="#ebd082" stroke-width="1.8" />
+          <path d="M48,28 C36,44 26,64 30,84" stroke="#f5dfa6" stroke-width="1" stroke-opacity="0.75" />
+          <path d="M48,28 L48,86" stroke="#f5dfa6" stroke-width="1" stroke-opacity="0.75" />
+          <path d="M48,28 C60,44 70,64 66,84" stroke="#f5dfa6" stroke-width="1" stroke-opacity="0.75" />
+          <path d="M14,76 Q22,94 30,84 Q39,98 48,86 Q57,98 66,84 Q74,94 82,76" fill="none" stroke="#f2dcd2" stroke-width="3" stroke-linecap="round" />
+          <line x1="22" y1="86" x2="22" y2="108" stroke="#ebd082" stroke-width="1" />
+          <circle cx="22" cy="100" r="2.5" fill="#f5dfa6" />
+          <circle cx="22" cy="108" r="2" fill="#f2dcd2" />
+          <line x1="74" y1="86" x2="74" y2="108" stroke="#ebd082" stroke-width="1" />
+          <circle cx="74" cy="100" r="2.5" fill="#f5dfa6" />
+          <circle cx="74" cy="108" r="2" fill="#f2dcd2" />
+          <line x1="48" y1="86" x2="48" y2="122" stroke="#ebd082" stroke-width="1.5" />
+          <circle cx="48" cy="96" r="3" fill="#f2dcd2" />
+          <circle cx="48" cy="105" r="2.5" fill="#ebd082" />
+          <circle cx="48" cy="113" r="3" fill="#f2dcd2" />
+          <path d="M42,122 L54,122 L59,162 L37,162 Z" fill="#7d141f" stroke="#ebd082" stroke-width="0.9" />
+        </svg>
+      </button>
+
+      <p class="font-sans text-xs tracking-[0.3em] uppercase text-gold-300/90 mb-2">The Day</p>
+      <p id="tap-lamp-prompt" class="font-sans text-[11px] tracking-[0.22em] uppercase text-gold-200/85 mb-8 soft-pulse">
+        Tap the lamp to see the date
+      </p>
+
+      <!-- Hidden Date, Venue & Countdown Block (Reveals when lamp is tapped) -->
+      <div id="date-reveal-block" class="hidden opacity-0 transition-opacity duration-700 w-full flex flex-col items-center">
+        <p class="font-sans text-xs tracking-[0.28em] uppercase text-gold-200/90 mb-1">Saturday</p>
+        <h2 id="wedding-date-heading" class="font-serif text-4xl sm:text-6xl text-gold-200 font-semibold tracking-wide transition-all duration-500">
+          30th January 2027
+        </h2>
+        <p class="font-serif italic text-xl sm:text-2xl text-silk-100/90 mt-2">
+          From 10am to 1pm
+        </p>
+
+        <div class="my-5 flex items-center justify-center gap-3">
+          <span class="w-12 h-px bg-gold-300/60"></span>
+          <svg class="w-5 h-5 text-gold-200" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 21,9 12,22 3,9" fill="rgba(255,244,209,0.22)" stroke="currentColor" stroke-width="1.3" />
+          </svg>
+          <span class="w-12 h-px bg-gold-300/60"></span>
+        </div>
+
+        <p class="font-serif text-lg sm:text-xl text-silk-100 max-w-md leading-relaxed">
+          Venue: 12 High Meadow Place,<br />
+          North York, Ontario, M9L 2Z5, Toronto, Canada
+        </p>
+
+        <a href="https://maps.google.com/?q=12+High+Meadow+Place,+North+York,+Ontario,+M9L+2Z5,+Toronto,+Canada"
+           target="_blank" rel="noopener noreferrer"
+           class="mt-6 inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-gold-300 hover:bg-gold-200 text-crimson-950 font-sans text-xs font-semibold tracking-[0.18em] uppercase shadow-lg transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          View on Maps
+        </a>
+
+        <!-- Curved Pearl & Gold Garland Countdown -->
+        <div class="relative w-full max-w-md mt-12">
+          <svg class="w-full h-10 -mb-3 pointer-events-none" viewBox="0 0 400 40" fill="none">
+            <path d="M10,8 Q200,38 390,8" stroke="#ebd082" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round" />
+            <circle cx="10" cy="8" r="4" fill="#7d141f" stroke="#ebd082" stroke-width="1" />
+            <circle cx="390" cy="8" r="4" fill="#7d141f" stroke="#ebd082" stroke-width="1" />
+          </svg>
+          <div class="grid grid-cols-4 gap-3 sm:gap-4 w-full">
+            <div class="flex flex-col items-center">
+              <div class="w-full h-20 sm:h-24 flex items-center justify-center rounded-t-full rounded-b-xl linen-card border-2 border-gold-400 shadow-[0_12px_28px_rgba(0,0,0,0.35)] px-2">
+                <span id="cd-days" class="font-serif text-2xl sm:text-4xl font-semibold text-crimson-900"></span>
+              </div>
+              <span class="mt-2 font-sans text-[10px] tracking-[0.2em] uppercase text-gold-200/85">Days</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-full h-20 sm:h-24 flex items-center justify-center rounded-t-full rounded-b-xl linen-card border-2 border-gold-400 shadow-[0_12px_28px_rgba(0,0,0,0.35)] px-2">
+                <span id="cd-hours" class="font-serif text-2xl sm:text-4xl font-semibold text-crimson-900"></span>
+              </div>
+              <span class="mt-2 font-sans text-[10px] tracking-[0.2em] uppercase text-gold-200/85">Hours</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-full h-20 sm:h-24 flex items-center justify-center rounded-t-full rounded-b-xl linen-card border-2 border-gold-400 shadow-[0_12px_28px_rgba(0,0,0,0.35)] px-2">
+                <span id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-semibold text-crimson-900"></span>
+              </div>
+              <span class="mt-2 font-sans text-[10px] tracking-[0.2em] uppercase text-gold-200/85">Minutes</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-full h-20 sm:h-24 flex items-center justify-center rounded-t-full rounded-b-xl linen-card border-2 border-gold-400 shadow-[0_12px_28px_rgba(0,0,0,0.35)] px-2">
+                <span id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-semibold text-crimson-900"></span>
+              </div>
+              <span class="mt-2 font-sans text-[10px] tracking-[0.2em] uppercase text-gold-200/85">Seconds</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: RSVP CARD & HIDDEN NOTES ==================== -->
+    <section id="section-rsvp" class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 sm:px-6 py-20 border-t border-gold-400/20">
+      <!-- Double-tap "Kindly Reply" to open the hidden RSVP Notes & Wishes drawer -->
+      <p id="kindly-reply-heading"
+         ondblclick="openNotesModal()"
+         title="Kindly Reply"
+         class="font-sans text-xs tracking-[0.32em] uppercase text-gold-200/90 mb-5 cursor-default select-none">
+        Kindly Reply
+      </p>
+
+      <!-- Linen RSVP Card -->
+      <div class="relative w-full max-w-md linen-card rounded-[2rem] pearl-border px-6 sm:px-9 py-10 text-crimson-900">
+        <!-- Floral Corner Accents -->
+        <div class="absolute top-3 left-3 text-crimson-800/75 text-2xl select-none">❀</div>
+        <div class="absolute bottom-3 right-3 text-crimson-800/75 text-2xl select-none">❀</div>
+
+        <!-- Subtle Lotus & Diamond Crest inside RSVP Card -->
+        <div class="flex justify-center mb-2">
+          <svg class="w-12 h-7 text-crimson-800/70" viewBox="0 0 120 70" fill="none">
+            <path d="M60,8 C52,24 50,38 60,54 C70,38 68,24 60,8 Z" fill="rgba(163,120,32,0.18)" stroke="currentColor" stroke-width="1.5" />
+            <path d="M60,54 C44,44 34,30 34,16 C44,24 52,36 60,54 Z" stroke="currentColor" stroke-width="1.2" />
+            <path d="M60,54 C76,44 86,30 86,16 C76,24 68,36 60,54 Z" stroke="currentColor" stroke-width="1.2" />
+            <polygon points="60,26 67,35 60,46 53,35" fill="rgba(235,208,130,0.65)" stroke="currentColor" stroke-width="0.9" />
+          </svg>
+        </div>
+
+        <h2 class="font-script text-4xl sm:text-5xl text-center text-crimson-900 leading-tight">
+          Will you join us<br />on our big day?
+        </h2>
+        <p class="mt-3 mb-7 text-center font-sans text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-crimson-800/80">
+          Kindly reply by 01 January 2027
+        </p>
+
+        <form id="rsvp-form" class="space-y-5">
+          <div>
+            <label for="guest-name" class="block font-sans text-[10px] tracking-[0.2em] uppercase text-crimson-900/85 mb-1">
+              Your Name
+            </label>
+            <input id="guest-name" type="text" required placeholder="e.g. Aung & Su"
+                   class="w-full bg-transparent border-0 border-b border-dashed border-crimson-800/60 focus:border-crimson-900 focus:outline-none py-2 font-serif text-lg text-crimson-950 placeholder:text-crimson-900/35" />
+          </div>
+
+          <div>
+            <label for="guest-phone" class="block font-sans text-[10px] tracking-[0.2em] uppercase text-crimson-900/85 mb-1">
+              Your Phone
+            </label>
+            <input id="guest-phone" type="tel" required placeholder="e.g. +1 (416) 555-0199"
+                   class="w-full bg-transparent border-0 border-b border-dashed border-crimson-800/60 focus:border-crimson-900 focus:outline-none py-2 font-serif text-lg text-crimson-950 placeholder:text-crimson-900/35" />
+          </div>
+
+          <fieldset class="pt-1">
+            <legend class="block font-sans text-[10px] tracking-[0.2em] uppercase text-crimson-900/85 mb-3">
+              Will you come?
+            </legend>
+            <div class="space-y-2.5">
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" name="attendance" value="Joyfully accepts" checked
+                       class="w-4 h-4 accent-crimson-900 cursor-pointer" />
+                <span class="font-script text-2xl sm:text-3xl text-crimson-900">Joyfully accepts</span>
+              </label>
+              <label class="flex items-center gap-3 cursor-pointer">
+                <input type="radio" name="attendance" value="Regretfully declines"
+                       class="w-4 h-4 accent-crimson-900 cursor-pointer" />
+                <span class="font-script text-2xl sm:text-3xl text-crimson-900">Regretfully declines</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="guest-note" class="block font-sans text-[10px] tracking-[0.2em] uppercase text-crimson-900/85 mb-1">
+              Leave us a note or a wish <span class="normal-case italic font-serif text-xs">(if you like)</span>
+            </label>
+            <textarea id="guest-note" rows="3" placeholder="Write your blessings for Diamond & Janice..."
+                      class="w-full bg-transparent border-0 border-b border-dashed border-crimson-800/60 focus:border-crimson-900 focus:outline-none py-2 font-serif text-lg text-crimson-950 placeholder:text-crimson-900/35 resize-none"></textarea>
+          </div>
+
+          <div class="pt-3 text-center">
+            <button type="submit"
+                    style="background-color: #4f0c14; color: #f5dfa6;"
+                    class="w-full sm:w-auto px-10 py-3 rounded-full hover:opacity-95 font-sans text-xs font-semibold tracking-[0.2em] uppercase shadow-lg border border-gold-300/80 transition cursor-pointer">
+              Send the Reply
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Message Box (no alert()) -->
+        <div id="rsvp-success" class="hidden mt-6 p-4 rounded-xl bg-crimson-900/10 border border-crimson-900/25 text-center">
+          <p class="font-script text-3xl text-crimson-900">Thank you!</p>
+          <p class="font-serif text-base text-crimson-900/90 mt-1">
+            Your reply has been saved. We look forward to celebrating with you.
+          </p>
+        </div>
+
+        <!-- Discreet Connected Notes Drawer Button (Hidden from guests; double-tap "Kindly Reply" to open) -->
+        <div class="text-center">
+          <button onclick="openNotesModal()"
+                  class="hidden mt-6 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-crimson-950/45 hover:bg-crimson-950/65 border border-gold-300/45 text-gold-200 font-sans text-[10px] tracking-[0.2em] uppercase transition-all cursor-pointer">
+            RSVP Notes &amp; Wishes
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer with Lotus & Diamond Crest -->
+      <footer class="mt-14 text-center flex flex-col items-center">
+        <svg class="w-14 h-8 text-gold-300/80 mb-2" viewBox="0 0 120 70" fill="none">
+          <path d="M60,8 C52,24 50,38 60,54 C70,38 68,24 60,8 Z" fill="rgba(235,208,130,0.22)" stroke="currentColor" stroke-width="1.4" />
+          <path d="M60,54 C44,44 34,30 34,16 C44,24 52,36 60,54 Z" stroke="currentColor" stroke-width="1.2" />
+          <path d="M60,54 C76,44 86,30 86,16 C76,24 68,36 60,54 Z" stroke="currentColor" stroke-width="1.2" />
+          <polygon points="60,26 66,35 60,45 54,35" fill="#fff4d1" stroke="#c79a34" stroke-width="0.8" />
+        </svg>
+        <p class="font-script text-5xl text-gold-200">Diamond &amp; Janice</p>
+        <p class="font-sans text-[11px] tracking-[0.24em] uppercase text-gold-300/75 mt-2">
+          Saturday, 30 January 2027 &bull; Toronto Myanmar Monastery
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ==================== HIDDEN RSVP NOTES & WISHES MODAL ==================== -->
+  <div id="notes-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl linen-card border-2 border-gold-400 text-crimson-950 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-crimson-900 text-gold-200">
+        <div>
+          <h3 class="font-serif text-xl font-semibold">RSVP Notes &amp; Wishes</h3>
+          <p id="notes-summary" class="font-sans text-xs text-silk-100/80">0 responses saved locally</p>
+        </div>
+        <button onclick="closeNotesModal()" class="text-gold-200 hover:text-white text-2xl leading-none px-2 cursor-pointer">&times;</button>
+      </div>
+
+      <div id="notes-list" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+
+      <div class="px-6 py-3 bg-silk-200/70 border-t border-crimson-900/15 flex flex-wrap gap-2 justify-end">
+        <button onclick="copyAllNotes()" class="px-4 py-2 rounded-full bg-crimson-900 hover:bg-crimson-800 text-silk-100 font-sans text-xs tracking-wider uppercase cursor-pointer">
+          Copy All
+        </button>
+        <button onclick="downloadCsv()" class="px-4 py-2 rounded-full border border-crimson-900 text-crimson-900 hover:bg-crimson-900/10 font-sans text-xs tracking-wider uppercase cursor-pointer">
+          Download CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast message (replaces alert()) -->
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-gold-300 text-crimson-950 font-sans text-xs font-semibold shadow-lg">
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'diamond_janice_rsvps_v1';
+    // Paste your Google Apps Script Web App URL below to send RSVPs straight to Google Sheets
+    const GOOGLE_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwmowVXm4b4s1JXSttuYl_-RFZgNF92Ls5BpnT3iFhDzx8BHiTKnoqr3WtCovISq88lXg/exec';
+    let lampRevealed = false;
+    let musicStarted = false;
+    let isMuted = false;
+    let pianoLoop = null;
+    let pianoSynth = null;
+    /** Starts a gentle, romantic Canon-in-D inspired wedding piano melody using Tone.js */
+    async function startBackgroundMusic() {
+      if (musicStarted || typeof Tone === 'undefined') return;
+      try {
+        await Tone.start();
+        const reverb = new Tone.Reverb({ decay: 5.0, wet: 0.45 }).toDestination();
+        pianoSynth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.06, decay: 1.5, sustain: 0.25, release: 2.6 }
+        }).connect(reverb);
+        pianoSynth.volume.value = -15;
+
+        // Canon in D inspired wedding chord progression & melody
+        const notes = [
+          { time: '0:0:0', note: ['D3', 'A3', 'F#4'] },
+          { time: '0:2:0', note: ['A2', 'E3', 'E4'] },
+          { time: '1:0:0', note: ['B2', 'F#3', 'D4'] },
+          { time: '1:2:0', note: ['F#2', 'C#3', 'C#4'] },
+          { time: '2:0:0', note: ['G2', 'D3', 'B3'] },
+          { time: '2:2:0', note: ['D2', 'A2', 'A3'] },
+          { time: '3:0:0', note: ['G2', 'D3', 'G3'] },
+          { time: '3:2:0', note: ['A2', 'E3', 'A3'] }
+        ];
+
+        pianoLoop = new Tone.Part((time, value) => {
+          pianoSynth.triggerAttackRelease(value.note, '2n', time);
+        }, notes);
+        pianoLoop.loop = true;
+        pianoLoop.loopEnd = '4:0:0';
+        pianoLoop.start(0);
+
+        Tone.Transport.bpm.value = 68;
+        Tone.Transport.start();
+        musicStarted = true;
+      } catch (err) {
+        console.warn('Background music unavailable:', err);
+      }
+    }
+
+    /** Toggles mute/unmute for the synthesized wedding piano music */
+    window.toggleMusic = async function () {
+      if (!musicStarted) {
+        await startBackgroundMusic();
+        isMuted = false;
+      } else {
+        isMuted = !isMuted;
+        if (typeof Tone !== 'undefined') {
+          Tone.Destination.mute = isMuted;
+        }
+      }
+      const onIcon = document.getElementById('sound-icon-on');
+      const offIcon = document.getElementById('sound-icon-off');
+      if (onIcon) onIcon.classList.toggle('hidden', isMuted);
+      if (offIcon) offIcon.classList.toggle('hidden', !isMuted);
+    };
+
+    /** Switches between Silk, Royal Crimson, and Ivory Gold envelope styles */
+    window.setEnvelopeStyle = function (style) {
+      const overlay = document.getElementById('envelope-overlay');
+      const flapStop0 = document.querySelector('#flapGrad stop:nth-child(1)');
+      const flapStop1 = document.querySelector('#flapGrad stop:nth-child(2)');
+      const flapStop2 = document.querySelector('#flapGrad stop:nth-child(3)');
+      if (!overlay) return;
+
+      overlay.classList.remove('silk-bg', 'velvet-crimson-bg', 'ivory-gold-bg');
+
+      if (style === 'crimson') {
+        overlay.classList.add('velvet-crimson-bg');
+        if (flapStop0) flapStop0.setAttribute('stop-color', '#8d1926');
+        if (flapStop1) flapStop1.setAttribute('stop-color', '#660e18');
+        if (flapStop2) flapStop2.setAttribute('stop-color', '#42060d');
+      } else if (style === 'ivory') {
+        overlay.classList.add('ivory-gold-bg');
+        if (flapStop0) flapStop0.setAttribute('stop-color', '#fffaf0');
+        if (flapStop1) flapStop1.setAttribute('stop-color', '#ead9bc');
+        if (flapStop2) flapStop2.setAttribute('stop-color', '#d6be93');
+      } else {
+        overlay.classList.add('silk-bg');
+        if (flapStop0) flapStop0.setAttribute('stop-color', '#f7e5dc');
+        if (flapStop1) flapStop1.setAttribute('stop-color', '#e5c1b2');
+        if (flapStop2) flapStop2.setAttribute('stop-color', '#cfa08e');
+      }
+
+      document.querySelectorAll('.env-choice').forEach((btn) => {
+        const active = btn.getAttribute('data-env') === style;
+        btn.classList.toggle('bg-crimson-900', active);
+        btn.classList.toggle('text-gold-200', active);
+        btn.classList.toggle('text-crimson-950', !active);
+      });
+    };
+
+    /** Opens the silk envelope with a slower, ceremonial flap, fade transition, and background music */
+    function openEnvelope() {
+      startBackgroundMusic();
+      const overlay = document.getElementById('envelope-overlay');
+      const switcher = document.getElementById('envelope-switcher');
+      if (!overlay) return;
+      if (switcher) switcher.classList.add('opacity-0', 'pointer-events-none', 'transition-opacity', 'duration-500');
+      overlay.classList.add('opening');
+      setTimeout(() => {
+        overlay.classList.add('opened');
+      }, 1550);
+    }
+
+    /** Illuminates the lamp and reveals all date, venue, and countdown information on Page 3 */
+    function revealDateGlow() {
+      const block = document.getElementById('date-reveal-block');
+      const prompt = document.getElementById('tap-lamp-prompt');
+      const glow = document.getElementById('lamp-glow');
+      const heading = document.getElementById('wedding-date-heading');
+
+      lampRevealed = true;
+      updateCountdown();
+
+      if (prompt) {
+        prompt.classList.add('hidden');
+      }
+      if (glow) {
+        glow.classList.remove('bg-gold-300/15');
+        glow.classList.add('bg-gold-300/45', 'scale-125');
+      }
+      if (block) {
+        block.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          block.classList.remove('opacity-0');
+          block.classList.add('opacity-100');
+        });
+      }
+      if (heading) {
+        heading.classList.add('gold-shimmer');
+      }
+    }
+
+    /** Generates small sparkling diamond studs around the DJ wax seal */
+    function createDiamondStuds() {
+      const ring = document.getElementById('dj-seal-ring');
+      if (!ring) return;
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * 2 * Math.PI;
+        const x = 50 + 50 * Math.cos(angle);
+        const y = 50 + 50 * Math.sin(angle);
+        const stud = document.createElement('span');
+        stud.className = 'diamond-stud';
+        stud.style.left = `${x}%`;
+        stud.style.top = `${y}%`;
+        ring.appendChild(stud);
+      }
+    }
+
+    /** Generates floating gold dust particles in the hero section */
+    function createGoldDust() {
+      const layer = document.getElementById('dust-layer');
+      if (!layer) return;
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'gold-dust';
+        const size = Math.random() * 4 + 2;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.bottom = `${Math.random() * 80}%`;
+        dot.style.animationDuration = `${Math.random() * 6 + 6}s`;
+        dot.style.animationDelay = `${Math.random() * 5}s`;
+        layer.appendChild(dot);
+      }
+    }
+
+    /** Live countdown to Saturday, 30 January 2027 10:00 AM Toronto (EST) — stays empty until lamp is tapped */
+    function updateCountdown() {
+      if (!lampRevealed) return;
+      const target = new Date('2027-01-30T10:00:00-05:00').getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(3, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    /** LocalStorage RSVP helpers */
+    function loadRsvps() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRsvps(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        console.warn('Unable to save RSVPs locally:', e);
+      }
+    }
+
+    function renderNotesList() {
+      const list = loadRsvps();
+      const container = document.getElementById('notes-list');
+      const summary = document.getElementById('notes-summary');
+      const accepted = list.filter(r => r.attendance === 'Joyfully accepts').length;
+      const declined = list.length - accepted;
+
+      summary.textContent = `${list.length} total • ${accepted} joyful • ${declined} declined`;
+
+      if (!list.length) {
+        container.innerHTML = `<p class="text-center font-serif italic text-crimson-900/65 py-8">No RSVP notes yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map((r) => `
+        <div class="p-4 rounded-xl bg-white/70 border border-gold-400/40 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-serif text-lg font-semibold text-crimson-900">${escapeHtml(r.name)}</span>
+            <span class="font-sans text-[10px] tracking-wider uppercase px-2.5 py-0.5 rounded-full ${r.attendance === 'Joyfully accepts' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+              ${escapeHtml(r.attendance)}
+            </span>
+          </div>
+          <p class="font-sans text-xs text-crimson-900/70 mt-0.5">${escapeHtml(r.phone)}</p>
+          ${r.note ? `<p class="font-serif italic text-base text-crimson-950 mt-2">“${escapeHtml(r.note)}”</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    /** Globally exposed modal handlers */
+    window.openNotesModal = function () {
+      renderNotesList();
+      const modal = document.getElementById('notes-modal');
+      if (modal) modal.classList.remove('hidden');
+    };
+
+    window.closeNotesModal = function () {
+      const modal = document.getElementById('notes-modal');
+      if (modal) modal.classList.add('hidden');
+    };
+    /** Sends an RSVP row to Google Sheets (Name, Phone, Choice, Note, Timestamp) if configured */
+    async function sendRsvpToGoogleSheet(payload) {
+      if (!GOOGLE_SHEET_WEBHOOK_URL) return false;
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return true;
+      } catch (err) {
+        console.warn('Google Sheet sync failed, kept local copy:', err);
+        return false;
+      }
+    }
+
+    /** RSVP Form Submission */
+    document.getElementById('rsvp-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const phone = document.getElementById('guest-phone').value.trim();
+      const note = document.getElementById('guest-note').value.trim();
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+
+      if (!name || !phone) return;
+
+      const createdAt = new Date().toISOString();
+      const list = loadRsvps();
+      list.unshift({ name, phone, attendance, note, createdAt });
+      saveRsvps(list);
+
+      const sheetPayload = {
+        Name: name,
+        Phone: phone,
+        Choice: attendance,
+        Note: note,
+        Timestamp: createdAt
+      };
+      const synced = await sendRsvpToGoogleSheet(sheetPayload);
+
+      this.reset();
+      document.getElementById('rsvp-success').classList.remove('hidden');
+      showToast(synced ? 'RSVP sent to Google Sheet!' : 'RSVP saved locally! Thank you.');
+    });
+
+    /** Initialize on load */
+    window.addEventListener('DOMContentLoaded', () => {
+      setEnvelopeStyle('crimson');
+      createDiamondStuds();
+      createGoldDust();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
